@@ -5,41 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Julian / JuliBooli</title>
   <meta name="description" content="Explore Julian’s Python tools, GNOME extensions and Game of Life experiment.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23c2fc60'/%3E%3Cpath d='M20 7v11a5 5 0 0 1-10 0' stroke='%23111317' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23a53e26'/%3E%3Cpath d='M20 7v11a5 5 0 0 1-10 0' stroke='%23fffaf0' stroke-width='4' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="brand" href="/"><b aria-hidden="true">J</b>JuliBooli</a>
-    <nav aria-label="Main"><a href="/">Home</a><a href="/features/">Features</a><a href="/projects/" aria-current="page">Projects</a></nav>
+    <a class="brand" href="/"><span aria-hidden="true"></span>JuliBooli</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/features/">Game of Life</a>
+    </nav>
   </header>
   <main id="main">
-    <h1>Projects<span>.</span></h1>
-    <a class="row" href="https://github.com/JuliBooli/michelangelo">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6 M12 18h8"/></svg>
-      <div><h2>Michelangelo</h2><p>Display Michelangelo’s <cite>The Creation of Adam</cite> in your terminal.</p></div>
-      <small>Python</small><span aria-hidden="true">↗</span>
-    </a>
-    <a class="row" href="https://github.com/JuliBooli/thinkpad-fan-control">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10C4 1 22 0 14 11C25 4 25 22 13 14C20 25 2 25 10 13C-1 20-1 2 12 10Z M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>
-      <div><h2>ThinkPad Fan Control</h2><p>Control your ThinkPad fans through a simple interface.</p></div>
-      <small>Python</small><span aria-hidden="true">↗</span>
-    </a>
-    <a class="row" href="https://github.com/JuliBooli/gnome-extensions">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 17h7 M17.5 14v7"/></svg>
-      <div><h2>GNOME Extensions</h2><p>Browse my collection of extensions for the GNOME desktop.</p></div>
-      <small>JavaScript</small><span aria-hidden="true">↗</span>
-    </a>
-    <article>
-      <div>
-        <small>Interactive experiment</small>
-        <h2>Game of Life</h2>
-        <p>Watch a Gosper glider gun continually emit moving patterns as cells live and die on a grid.</p>
-        <a class="button" href="/#life">Try the simulation →</a>
-      </div>
-      <a href="/assets/game-of-life.png"><img src="/assets/game-of-life.png" width="2880" height="1582" alt="Open the full screenshot of Game of Life with green cells scattered across a black grid"></a>
-    </article>
+    <h1>Projects</h1>
+    <section aria-label="Repositories">
+      <ol class="index">
+        <li>
+          <a href="https://github.com/JuliBooli/michelangelo">Michelangelo <span aria-hidden="true">↗</span></a>
+          <p>Michelangelo’s <cite>The Creation of Adam</cite>, drawn in the terminal.</p>
+          <small>Python</small>
+        </li>
+        <li>
+          <a href="https://github.com/JuliBooli/thinkpad-fan-control">ThinkPad Fan Control <span aria-hidden="true">↗</span></a>
+          <p>A small interface for adjusting ThinkPad fans.</p>
+          <small>Python</small>
+        </li>
+        <li>
+          <a href="https://github.com/JuliBooli/gnome-extensions">GNOME Extensions <span aria-hidden="true">↗</span></a>
+          <p>My collection of extensions for the GNOME desktop.</p>
+          <small>JavaScript</small>
+        </li>
+      </ol>
+    </section>
+    <section>
+      <h2>Game of Life</h2>
+      <p>This one runs right here. Watch a pattern called the Gosper glider gun send little groups of cells across the grid.</p>
+      <a href="/#life">Play Game of Life</a>
+      <a href="/assets/game-of-life.png">Original screenshot</a>
+    </section>
   </main>
   <footer>Julian · Zurich, Switzerland<a href="https://github.com/JuliBooli">GitHub <span aria-hidden="true">↗</span></a></footer>
 </body>

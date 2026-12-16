@@ -9,7 +9,7 @@ let cells, generation, timer
 
 function draw() {
   context.clearRect(0, 0, canvas.width, canvas.height)
-  context.fillStyle = '#c2fc60'
+  context.fillStyle = '#a53e26'
   cells.forEach((alive, i) => {
     if (alive) context.fillRect(i % width * 20 + 1, Math.floor(i / width) * 20 + 1, 18, 18)
   })
