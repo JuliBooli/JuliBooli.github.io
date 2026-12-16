@@ -1,1 +1,56 @@
-<!doctype html><html lang="de"><head><meta charset="UTF-8"><link rel="icon" href="https://avatars.githubusercontent.com/u/118832930?s=400&v=4"/><meta name="viewport" content="width=device-width,initial-scale=1"><title>JuliBooli</title><script>if(sessionStorage.redirect){const e=sessionStorage.redirect;delete sessionStorage.redirect,window.history.replaceState(null,null,e)}</script><script defer="defer" src="/static/js/main.d7bb2426.js"></script><link href="/static/css/main.be005eba.css" rel="stylesheet"></head><body><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Julian / JuliBooli</title>
+  <meta name="description" content="Julian’s projects and interactive Game of Life experiment in Zurich, Switzerland.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23c2fc60'/%3E%3Cpath d='M20 7v11a5 5 0 0 1-10 0' stroke='%23111317' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/life.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="/"><b aria-hidden="true">J</b>JuliBooli</a>
+    <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/features/">Features</a><a href="/projects/">Projects</a></nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div>
+        <div class="label"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Zurich, Switzerland</div>
+        <h1>Julian<span>.</span></h1>
+        <p>My collection of terminal tools, desktop utilities and interactive experiments.</p>
+        <a class="button" href="https://github.com/JuliBooli">View GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure id="life">
+        <figcaption>Game of Life <small>Gen <span id="generation">0000</span></small></figcaption>
+        <canvas width="960" height="560" role="img" aria-label="A cellular automaton starting with a lime butterfly on a square grid."></canvas>
+        <div class="controls">
+          <button id="play">▶ Play</button>
+          <button id="step">Step</button>
+          <button id="reset">Reset</button>
+          <a href="/features/#rules">How it works</a>
+        </div>
+      </figure>
+    </div>
+    <div class="heading"><h2>Selected work</h2><a href="/projects/">All projects →</a></div>
+    <a class="row" href="https://github.com/JuliBooli/michelangelo">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6 M12 18h8"/></svg>
+      <div><h2>Michelangelo</h2><p>Display Michelangelo’s <cite>The Creation of Adam</cite> in your terminal.</p></div>
+      <small>Python</small><span aria-hidden="true">↗</span>
+    </a>
+    <a class="row" href="https://github.com/JuliBooli/thinkpad-fan-control">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10C4 1 22 0 14 11C25 4 25 22 13 14C20 25 2 25 10 13C-1 20-1 2 12 10Z M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>
+      <div><h2>ThinkPad Fan Control</h2><p>Control your ThinkPad fans through a simple interface.</p></div>
+      <small>Python</small><span aria-hidden="true">↗</span>
+    </a>
+    <a class="row" href="https://github.com/JuliBooli/gnome-extensions">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 17h7 M17.5 14v7"/></svg>
+      <div><h2>GNOME Extensions</h2><p>Browse my collection of extensions for the GNOME desktop.</p></div>
+      <small>JavaScript</small><span aria-hidden="true">↗</span>
+    </a>
+  </main>
+  <footer>Julian · Zurich, Switzerland<a href="https://github.com/JuliBooli">GitHub <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
