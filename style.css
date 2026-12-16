@@ -14,6 +14,7 @@ a:hover { text-decoration: underline; text-underline-offset: .3em }
 :focus-visible { outline: 3px solid var(--lime); outline-offset: 5px }
 .skip { position: absolute; top: -6rem; padding: 1rem; background: #111317 }
 .skip:focus { top: 0 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%) }
 header, footer, .heading, figcaption, article {
   display: flex;
   align-items: center;
@@ -81,12 +82,13 @@ canvas {
     radial-gradient(ellipse, #25351c, #101512 70%);
 }
 .controls { padding: 10px 14px; gap: 6px; font-size: 14px; flex-wrap: wrap }
-.controls a { margin-left: auto; padding: 8px 0 }
+.controls a { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 8px 0 }
 button {
   font: inherit;
   background: transparent;
   border: 1px solid #454a52;
   border-radius: 6px;
+  min-height: 44px;
   padding: 8px 12px;
   cursor: pointer;
 }

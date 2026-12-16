@@ -2,6 +2,7 @@ const canvas = document.querySelector('canvas')
 const context = canvas.getContext('2d')
 const play = document.querySelector('#play')
 const counter = document.querySelector('#generation')
+const status = document.querySelector('#life-status')
 const width = 48
 const height = 28
 let cells, generation, timer
@@ -15,7 +16,7 @@ function draw() {
   counter.textContent = String(generation).padStart(4, '0')
 }
 
-function reset() {
+function reset(announce = false) {
   pause()
   generation = 0
   cells = new Uint8Array(width * height)
@@ -47,6 +48,7 @@ function reset() {
     }
   }))
   draw()
+  if (announce) status.textContent = 'Simulation reset.'
 }
 
 function step() {
@@ -65,21 +67,26 @@ function step() {
   draw()
 }
 
-function pause() {
+function pause(announce = false) {
   clearInterval(timer)
   timer = null
   play.textContent = '▶ Play'
+  play.setAttribute('aria-pressed', 'false')
+  if (announce) status.textContent = 'Simulation paused.'
 }
 
 play.onclick = () => {
-  if (timer) return pause()
+  if (timer) return pause(true)
   play.textContent = 'Ⅱ Pause'
+  play.setAttribute('aria-pressed', 'true')
+  status.textContent = 'Simulation playing.'
   timer = setInterval(step, 240)
 }
 document.querySelector('#step').onclick = () => {
   pause()
   step()
+  status.textContent = `Generation ${generation}.`
 }
-document.querySelector('#reset').onclick = reset
-document.addEventListener('visibilitychange', pause)
-reset()
+document.querySelector('#reset').onclick = () => reset(true)
+document.addEventListener('visibilitychange', () => pause())
+reset(false)

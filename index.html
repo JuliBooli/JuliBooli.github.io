@@ -27,10 +27,11 @@
         <figcaption>Game of Life <small>Gen <span id="generation">0000</span></small></figcaption>
         <canvas width="960" height="560" role="img" aria-label="A cellular automaton starting with a lime butterfly on a square grid."></canvas>
         <div class="controls">
-          <button id="play">▶ Play</button>
+          <button id="play" aria-pressed="false">▶ Play</button>
           <button id="step">Step</button>
           <button id="reset">Reset</button>
           <a href="/features/#rules">How it works</a>
+          <p id="life-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
         </div>
       </figure>
     </div>
