@@ -20,33 +20,18 @@ function reset(announce = false) {
   pause()
   generation = 0
   cells = new Uint8Array(width * height)
-  // Mirror one wing across the vertical axis.
-  const wing = [
-    '##............#.',
-    '.####.........#.',
-    '.######........#',
-    '..#######.......',
-    '..####.####....#',
-    '...###..####..##',
-    '...##########.##',
-    '....###########.',
-    '......##########',
-    '.........#######',
-    '......##########',
-    '....#########.##',
-    '....####..###.##',
-    '...####..###...#',
-    '...########....#',
-    '....######......',
-    '....###.........',
-    '...##...........'
+  // Gosper glider gun: a proven, continuously evolving Life pattern.
+  const gun = [
+    [1, 5], [1, 6], [2, 5], [2, 6], [11, 5], [11, 6], [11, 7],
+    [12, 4], [12, 8], [13, 3], [13, 9], [14, 3], [14, 9], [15, 6],
+    [16, 4], [16, 8], [17, 5], [17, 6], [17, 7], [18, 6],
+    [21, 3], [21, 4], [21, 5], [22, 3], [22, 4], [22, 5],
+    [23, 2], [23, 6], [25, 1], [25, 2], [25, 6], [25, 7],
+    [35, 3], [35, 4], [36, 3], [36, 4]
   ]
-  wing.forEach((row, y) => [...row].forEach((cell, x) => {
-    if (cell === '#') {
-      const start = (y + 5) * width
-      cells[start + 8 + x] = cells[start + 39 - x] = 1
-    }
-  }))
+  gun.forEach(([x, y]) => {
+    cells[(y + 9) * width + x + 5] = 1
+  })
   draw()
   if (announce) status.textContent = 'Simulation reset.'
 }
@@ -58,7 +43,13 @@ function step() {
     const y = Math.floor(i / width)
     for (let dy = -1; dy <= 1; dy++) {
       for (let dx = -1; dx <= 1; dx++) {
-        if (dx || dy) neighbors += cells[((y + dy + height) % height) * width + (x + dx + width) % width]
+        if (dx || dy) {
+          const neighborX = x + dx
+          const neighborY = y + dy
+          if (neighborX >= 0 && neighborX < width && neighborY >= 0 && neighborY < height) {
+            neighbors += cells[neighborY * width + neighborX]
+          }
+        }
       }
     }
     return Number(neighbors === 3 || (alive && neighbors === 2))
