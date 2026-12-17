@@ -1,19 +1,30 @@
 const canvas = document.querySelector('canvas')
 const context = canvas.getContext('2d')
 const play = document.querySelector('#play')
+const playIcon = play.firstElementChild // the ▶/Ⅱ glyph, hidden from screen readers
+const playLabel = play.lastElementChild
 const counter = document.querySelector('#generation')
 const status = document.querySelector('#life-status')
 const width = 48
 const height = 28
+// The canvas markup sets the drawing resolution; CSS sets the live-cell color.
+const size = canvas.width / width
+const liveColor = getComputedStyle(canvas).color
 let cells, generation, timer
 
 function draw() {
   context.clearRect(0, 0, canvas.width, canvas.height)
-  context.fillStyle = '#a53e26'
+  context.fillStyle = liveColor
+  context.beginPath()
   cells.forEach((alive, i) => {
-    if (alive) context.fillRect(i % width * 20 + 1, Math.floor(i / width) * 20 + 1, 18, 18)
+    if (!alive) return
+    const x = (i % width + 0.5) * size
+    const y = (Math.floor(i / width) + 0.5) * size
+    context.moveTo(x + size * 0.36, y)
+    context.arc(x, y, size * 0.36, 0, 2 * Math.PI)
   })
-  counter.textContent = String(generation).padStart(4, '0')
+  context.fill()
+  counter.textContent = generation
 }
 
 function reset(announce = false) {
@@ -61,14 +72,16 @@ function step() {
 function pause(announce = false) {
   clearInterval(timer)
   timer = null
-  play.textContent = '▶ Play'
+  playIcon.textContent = '▶︎' // ▶, shown as text rather than emoji
+  playLabel.textContent = 'Play'
   play.setAttribute('aria-pressed', 'false')
   if (announce) status.textContent = 'Simulation paused.'
 }
 
 play.onclick = () => {
   if (timer) return pause(true)
-  play.textContent = 'Ⅱ Pause'
+  playIcon.textContent = 'Ⅱ'
+  playLabel.textContent = 'Pause'
   play.setAttribute('aria-pressed', 'true')
   status.textContent = 'Simulation playing.'
   timer = setInterval(step, 240)
