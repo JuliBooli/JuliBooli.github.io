@@ -20,7 +20,7 @@
     <h1>How the Game of Life works</h1>
     <section id="rules">
       <h2>The rules</h2>
-      <p>The board on the home page is 48 cells wide and 28 tall. Each cell is either live or empty. To get the next generation, count each cell’s eight neighbors:</p>
+      <p>The board on the home page adapts to the space between the hands. Each cell is either live or empty. To get the next generation, count each cell’s eight neighbors:</p>
       <ul>
         <li>A live cell with two or three live neighbors stays alive.</li>
         <li>An empty cell with exactly three live neighbors comes alive.</li>
@@ -29,45 +29,10 @@
       <p>Every cell changes at once. Cells past the edge always count as empty, so the board doesn’t wrap around.</p>
     </section>
     <section>
-      <h2>Gliders</h2>
-      <figure class="glider">
-        <svg viewBox="0 0 340 60" role="img" aria-label="Five generations of a glider, left to right. After four generations it is back in its first shape, one cell down and to the right.">
-          <defs>
-            <pattern id="unlit" width="10" height="10" patternUnits="userSpaceOnUse">
-              <circle cx="5" cy="5" r="1.1" fill="#2e2e2e"/>
-            </pattern>
-            <g id="frame">
-              <rect width="60" height="60" fill="#000"/>
-              <rect width="60" height="60" fill="url(#unlit)"/>
-            </g>
-          </defs>
-          <g fill="#fff">
-            <g>
-              <use href="#frame"/>
-              <circle cx="25" cy="15" r="3.6"/><circle cx="35" cy="25" r="3.6"/><circle cx="15" cy="35" r="3.6"/><circle cx="25" cy="35" r="3.6"/><circle cx="35" cy="35" r="3.6"/>
-            </g>
-            <g transform="translate(70 0)">
-              <use href="#frame"/>
-              <circle cx="15" cy="25" r="3.6"/><circle cx="35" cy="25" r="3.6"/><circle cx="25" cy="35" r="3.6"/><circle cx="35" cy="35" r="3.6"/><circle cx="25" cy="45" r="3.6"/>
-            </g>
-            <g transform="translate(140 0)">
-              <use href="#frame"/>
-              <circle cx="35" cy="25" r="3.6"/><circle cx="15" cy="35" r="3.6"/><circle cx="35" cy="35" r="3.6"/><circle cx="25" cy="45" r="3.6"/><circle cx="35" cy="45" r="3.6"/>
-            </g>
-            <g transform="translate(210 0)">
-              <use href="#frame"/>
-              <circle cx="25" cy="25" r="3.6"/><circle cx="35" cy="35" r="3.6"/><circle cx="45" cy="35" r="3.6"/><circle cx="25" cy="45" r="3.6"/><circle cx="35" cy="45" r="3.6"/>
-            </g>
-            <g transform="translate(280 0)">
-              <use href="#frame"/>
-              <circle cx="35" cy="25" r="3.6"/><circle cx="45" cy="35" r="3.6"/><circle cx="25" cy="45" r="3.6"/><circle cx="35" cy="45" r="3.6"/><circle cx="45" cy="45" r="3.6"/>
-            </g>
-          </g>
-        </svg>
-        <figcaption>Generations 0 to 4, left to right.</figcaption>
-      </figure>
-      <p>A glider is five cells that travel one cell diagonally every four generations. The gun on the home page fires a new one every 30&nbsp;generations. Press Play, pause when you spot one, then use Step to follow it.</p>
-      <a href="/#life">Back to the board</a>
+      <h2>Starting shape</h2>
+      <p>The board begins with an R-pentomino: five live cells placed between the fingertips. It grows into a much larger pattern before eventually settling.</p>
+      <p>Press Play to watch it spread, pause at any point, then use Step to follow one generation at a time.</p>
+      <a href="/">Back to the board</a>
     </section>
   </main>
   <footer>
