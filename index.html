@@ -1,125 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julian</title>
-<meta name="description" content="Julian, Zurich, Switzerland. A Game of Life that starts between two hands, and projects on GitHub.">
-<link rel="icon" href="assets/julian.jpg">
-<!-- Spark: visual / art-led. The avatar splits across the page edges and the Life board begins in the gap between its hands. -->
-<style>
-  :root { --s: 2; --dim: #a6a6a6; --side: clamp(20px, 3.4vw, 48px); color-scheme: dark; background: #000; color: #fff; font: 400 1.0625rem/1.6 "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", P052, "TeX Gyre Pagella", Georgia, serif; }
-  @media (max-width: 1279px) { :root { --s: 1.6; } }
-  @media (max-width: 959px) { :root { --s: 1.2; } }
-  @media (max-width: 639px) { :root { --s: .82; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; }
-  h1, h2, h3, p, ul, figure { margin: 0; }
-  img, canvas { display: block; }
-  a { color: #fff; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-  .skip { position: absolute; z-index: 9; top: 12px; left: var(--side); padding: 10px 16px; background: #fff; color: #000; }
-  .skip:not(:focus), .vh { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: clamp(20px, 3vw, 40px) var(--side) 0; }
-  .top h1 { font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
-  .creation { position: relative; max-width: 1680px; height: calc(220px * var(--s)); margin: clamp(40px, 9vw, 128px) auto 0; overflow: hidden; }
-  .hand { position: absolute; top: 0; width: calc(200px * var(--s)); height: 100%; overflow: hidden; }
-  .hand.left { left: 0; }
-  .hand.right { right: 0; }
-  .hand img { position: absolute; top: calc(-120px * var(--s)); width: calc(460px * var(--s)); max-width: none; height: auto; }
-  .hand.left img { left: 0; }
-  .hand.right img { left: calc(-260px * var(--s)); }
-  .creation canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: clamp(24px, 3vw, 40px); padding: 0 var(--side); }
-  .controls button { min-width: 5.5rem; min-height: 44px; padding: 0 18px; font: inherit; color: #fff; background: #000; border: 1px solid #fff; border-radius: 0; cursor: pointer; }
-  .controls button:hover { background: #262626; }
-  .controls button.on { background: #fff; color: #000; }
-  .gen { min-width: 8.5em; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .label { max-width: 34em; margin: 18px auto 0; padding: 0 var(--side); color: var(--dim); font-style: italic; text-align: center; }
-  .labels { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px clamp(32px, 6vw, 96px); max-width: 1440px; margin: clamp(96px, 12vw, 176px) auto 0; padding: 0 var(--side); }
-  .about { max-width: 17em; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.38; }
-  .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 0; list-style: none; }
-  .works h3 { font-size: 1.375rem; font-weight: 400; font-style: italic; line-height: 1.25; }
-  .works p { margin-top: 4px; }
-  .works .medium { color: var(--dim); }
-  .earlier { max-width: 1120px; margin: clamp(96px, 12vw, 176px) auto 0; padding: 0 var(--side); }
-  .earlier img { width: 100%; height: auto; }
-  .earlier figcaption { max-width: 34em; margin-top: 16px; color: var(--dim); }
-  .earlier .title { display: block; color: #fff; font-style: italic; }
-  .end { padding: clamp(96px, 12vw, 176px) var(--side) 48px; text-align: center; }
-  .end a { font-size: 1.375rem; }
-  @media (max-width: 959px) { .labels { grid-template-columns: minmax(0, 1fr); } .works { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conway’s Game of Life</title>
+  <link rel="icon" href="assets/julian.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="life.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><h1>Julian</h1><a href="https://github.com/JuliBooli">github.com/JuliBooli</a></header>
-<main id="main">
-  <section class="spark" aria-labelledby="spark-title">
-    <h2 id="spark-title" class="vh">Game of Life between two hands</h2>
-    <div class="creation">
-      <div class="hand left"><img src="assets/julian.jpg" width="460" height="460" alt="Julian’s GitHub avatar, split in two: the reaching hands from The Creation of Adam in white dots, one hand at each edge of the page."></div>
-      <div class="hand right"><img src="assets/julian.jpg" width="460" height="460" alt=""></div>
-      <canvas id="board" role="img" aria-label="A Game of Life board laid over the hands. Five live cells, an R-pentomino, sit in the gap between the fingertips."></canvas>
-    </div>
-    <div class="controls"><button type="button" id="play">Play</button><button type="button" id="step">Step</button><button type="button" id="reset">Reset</button><p class="gen">Generation <span id="gen">0</span></p></div>
-    <p class="label">Five live cells between the fingertips: the R-pentomino, a shape known for taking a very long time to settle. Press Play and watch it spread over the hands.</p>
-    <p id="status" class="vh" aria-live="polite"></p>
-  </section>
-  <section class="labels" aria-labelledby="about-title">
-    <h2 id="about-title" class="vh">About and projects</h2>
-    <p class="about">I’m Julian, in Zurich, Switzerland. The hands are my GitHub avatar; the board between them is my Game of Life.</p>
-    <ul class="works" role="list">
-      <li><h3><a href="https://github.com/JuliBooli/michelangelo">Michelangelo</a></h3><p class="medium">Python</p><p><cite>The Creation of Adam</cite>, drawn in a terminal.</p></li>
-      <li><h3><a href="https://github.com/JuliBooli/thinkpad-fan-control">ThinkPad Fan Control</a></h3><p class="medium">Python</p><p>A simple UI for a ThinkPad’s fan.</p></li>
-      <li><h3><a href="https://github.com/JuliBooli/gnome-extensions">GNOME Extensions</a></h3><p class="medium">JavaScript</p><p>Extensions for the GNOME desktop.</p></li>
-    </ul>
-  </section>
-  <figure class="earlier">
-    <img src="assets/game-of-life.png" width="2880" height="1582" loading="lazy" decoding="async" alt="Screenshot of the original Game of Life: green cells scattered across a black screen, with Change Color, Stop Color Loop, Reload and Go back to Projects buttons, and the note “Press H to toggle button visibility.”">
-    <figcaption><span class="title">Game of Life, first version</span>Green cells across a black screen, with buttons to change the color, stop the color loop and reload. Pressing H hid them.</figcaption>
-  </figure>
-</main>
-<footer class="end"><a href="https://github.com/JuliBooli">JuliBooli on GitHub</a></footer>
-<script>
-(() => {
-  const band = document.querySelector('.creation');
-  const canvas = document.getElementById('board');
-  const ctx = canvas.getContext('2d');
-  const byId = id => document.getElementById(id);
-  const play = byId('play'), stepButton = byId('step'), resetButton = byId('reset');
-  const genOut = byId('gen'), status = byId('status');
-  const SOURCE_HEIGHT = 220, SOURCE_PITCH = 6, FINGERTIPS = 113;
-  let W = 0, H = 0, pitch = 0, ox = 0, oy = 0, width = 0, height = 0;
-  let cells, generation = 0, timer = null;
-  function layout() {
-    const box = band.getBoundingClientRect(); width = box.width; height = box.height;
-    pitch = height / SOURCE_HEIGHT * SOURCE_PITCH; W = Math.max(8, Math.floor(width / pitch)); H = Math.max(8, Math.floor(height / pitch));
-    ox = (width - W * pitch) / 2; oy = (height - H * pitch) / 2;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio); ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  }
-  function seed() {
-    cells = new Uint8Array(W * H); const cx = Math.min(W - 2, Math.max(1, Math.floor((width / 2 - ox) / pitch))); const cy = Math.min(H - 2, Math.max(1, Math.floor((FINGERTIPS / SOURCE_HEIGHT * height - oy) / pitch)));
-    [[0, -1], [1, -1], [-1, 0], [0, 0], [0, 1]].forEach(([dx, dy]) => { cells[(cy + dy) * W + cx + dx] = 1; }); generation = 0;
-  }
-  function next(c) {
-    const out = new Uint8Array(W * H);
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let n = 0; for (let dy = -1; dy <= 1; dy++) { const yy = y + dy; if (yy < 0 || yy >= H) continue; for (let dx = -1; dx <= 1; dx++) { const xx = x + dx; if ((dx || dy) && xx >= 0 && xx < W) n += c[yy * W + xx]; } } const i = y * W + x; out[i] = n === 3 || (n === 2 && c[i]) ? 1 : 0; }
-    return out;
-  }
-  function draw() { ctx.clearRect(0, 0, width, height); ctx.fillStyle = '#fff'; ctx.beginPath(); const r = pitch * 0.3; for (let i = 0; i < cells.length; i++) { if (!cells[i]) continue; const x = ox + (i % W + 0.5) * pitch, y = oy + (Math.floor(i / W) + 0.5) * pitch; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); } ctx.fill(); genOut.textContent = generation; }
-  function advance() { cells = next(cells); generation++; draw(); }
-  function stop() { clearInterval(timer); timer = null; play.textContent = 'Play'; play.classList.remove('on'); }
-  function rebuild() { stop(); layout(); seed(); draw(); }
-  play.addEventListener('click', () => { if (timer) { stop(); status.textContent = `Paused at generation ${generation}.`; return; } timer = setInterval(advance, 70); play.textContent = 'Pause'; play.classList.add('on'); status.textContent = 'Running.'; });
-  stepButton.addEventListener('click', () => { stop(); advance(); status.textContent = `Generation ${generation}.`; });
-  resetButton.addEventListener('click', () => { stop(); seed(); draw(); status.textContent = 'Back to five cells.'; });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-  let lastWidth = band.getBoundingClientRect().width, frame = 0;
-  window.addEventListener('resize', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const w = band.getBoundingClientRect().width; if (Math.abs(w - lastWidth) >= 1) { lastWidth = w; rebuild(); } }); });
-  rebuild();
-})();
-</script>
+  <main aria-labelledby="title">
+    <div class="hands" aria-hidden="true"></div>
+    <canvas id="board" role="img" aria-label="Game of Life field between two hands" aria-describedby="hint"></canvas>
+    <header>
+      <h1 id="title">Conway’s Game of Life</h1>
+      <span id="stats"></span>
+    </header>
+    <section aria-label="Field controls">
+      <p id="hint">Tap or click to toggle · Drag to paint</p>
+      <div class="controls">
+        <button id="play">Play</button>
+        <button id="step">Step</button>
+        <button id="clear">Clear</button>
+        <button id="reset">Reset</button>
+        <button id="edit" aria-label="X/Y coordinate editor" aria-expanded="false" aria-controls="editor">X/Y</button>
+      </div>
+      <form id="editor" hidden aria-label="Edit a cell" aria-describedby="range">
+        <p id="range"></p>
+        <div class="controls">
+          <label>X <input id="x" type="number" min="1" required></label>
+          <label>Y <input id="y" type="number" min="1" required></label>
+          <button value="add">Add</button>
+          <button value="remove">Remove</button>
+        </div>
+      </form>
+      <div id="status" role="status"></div>
+    </section>
+  </main>
 </body>
 </html>

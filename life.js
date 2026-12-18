@@ -1,96 +1,171 @@
-const canvas = document.querySelector('canvas')
-const context = canvas.getContext('2d')
-const play = document.querySelector('#play')
-const playIcon = play.firstElementChild // the ▶/Ⅱ glyph, hidden from screen readers
-const playLabel = play.lastElementChild
-const counter = document.querySelector('#generation')
-const status = document.querySelector('#life-status')
-const width = 48
-const height = 28
-// The canvas markup sets the drawing resolution; CSS sets the live-cell color.
-const size = canvas.width / width
-const liveColor = getComputedStyle(canvas).color
-let cells, generation, timer
+import { edit, seed, step } from './model.mjs';
+
+const byId = id => document.getElementById(id);
+const board = byId('board');
+const context = board.getContext('2d');
+const play = byId('play');
+const editor = byId('editor');
+const x = byId('x');
+const y = byId('y');
+const status = byId('status');
+let width, height, cells, timer, stroke;
+let generation = 0;
 
 function draw() {
-  context.clearRect(0, 0, canvas.width, canvas.height)
-  context.fillStyle = liveColor
-  context.beginPath()
-  cells.forEach((alive, i) => {
-    if (!alive) return
-    const x = (i % width + 0.5) * size
-    const y = (Math.floor(i / width) + 0.5) * size
-    context.moveTo(x + size * 0.36, y)
-    context.arc(x, y, size * 0.36, 0, 2 * Math.PI)
-  })
-  context.fill()
-  counter.textContent = generation
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = 'white';
+  context.beginPath();
+  for (const index of cells) {
+    const cx = index % width + 0.5;
+    const cy = Math.floor(index / width) + 0.5;
+    context.moveTo(cx + 0.34, cy);
+    context.arc(cx, cy, 0.34, 0, Math.PI * 2);
+  }
+  context.fill();
+  byId('stats').textContent = `Gen ${generation} · ${cells.size} live`;
 }
 
-function reset(announce = false) {
-  pause()
-  generation = 0
-  cells = new Uint8Array(width * height)
-  // Gosper glider gun: a proven, continuously evolving Life pattern.
-  const gun = [
-    [1, 5], [1, 6], [2, 5], [2, 6], [11, 5], [11, 6], [11, 7],
-    [12, 4], [12, 8], [13, 3], [13, 9], [14, 3], [14, 9], [15, 6],
-    [16, 4], [16, 8], [17, 5], [17, 6], [17, 7], [18, 6],
-    [21, 3], [21, 4], [21, 5], [22, 3], [22, 4], [22, 5],
-    [23, 2], [23, 6], [25, 1], [25, 2], [25, 6], [25, 7],
-    [35, 3], [35, 4], [36, 3], [36, 4]
-  ]
-  gun.forEach(([x, y]) => {
-    cells[(y + 9) * width + x + 5] = 1
-  })
-  draw()
-  if (announce) status.textContent = 'Simulation reset.'
-}
-
-function step() {
-  cells = cells.map((alive, i) => {
-    let neighbors = 0
-    const x = i % width
-    const y = Math.floor(i / width)
-    for (let dy = -1; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) {
-        if (dx || dy) {
-          const neighborX = x + dx
-          const neighborY = y + dy
-          if (neighborX >= 0 && neighborX < width && neighborY >= 0 && neighborY < height) {
-            neighbors += cells[neighborY * width + neighborX]
-          }
-        }
+function resize() {
+  const rect = board.getBoundingClientRect();
+  const pitch = Math.max(10, Math.min(16, rect.width / 90));
+  const columns = Math.max(3, 2 * Math.floor(rect.width / pitch / 2) + 1);
+  const rows = Math.max(3, 2 * Math.floor(rect.height / pitch / 2) + 1);
+  // Keep the center fixed and crop only cells outside the new bounds.
+  if (cells) {
+    const resized = new Set();
+    for (const index of cells) {
+      const col = index % width + (columns - width) / 2;
+      const row = Math.floor(index / width) + (rows - height) / 2;
+      if (col >= 0 && col < columns && row >= 0 && row < rows) {
+        resized.add(row * columns + col);
       }
     }
-    return Number(neighbors === 3 || (alive && neighbors === 2))
-  })
-  generation++
-  draw()
+    cells = resized;
+  } else {
+    cells = seed(columns, rows);
+  }
+  stroke = null;
+  width = columns;
+  height = rows;
+  x.max = width;
+  y.max = height;
+  byId('range').textContent = `From top left · X 1–${width} · Y 1–${height}`;
+  const scale = Math.min(devicePixelRatio, 2);
+  board.width = Math.round(rect.width * scale);
+  board.height = Math.round(rect.height * scale);
+  context.setTransform(board.width / width, 0, 0, board.height / height, 0, 0);
+  draw();
 }
 
-function pause(announce = false) {
-  clearInterval(timer)
-  timer = null
-  playIcon.textContent = '▶︎' // ▶, shown as text rather than emoji
-  playLabel.textContent = 'Play'
-  play.setAttribute('aria-pressed', 'false')
-  if (announce) status.textContent = 'Simulation paused.'
+function pause() {
+  clearInterval(timer);
+  timer = null;
+  play.textContent = 'Play';
+}
+
+function advance() {
+  cells = step(cells, width, height);
+  generation++;
+  draw();
 }
 
 play.onclick = () => {
-  if (timer) return pause(true)
-  playIcon.textContent = 'Ⅱ'
-  playLabel.textContent = 'Pause'
-  play.setAttribute('aria-pressed', 'true')
-  status.textContent = 'Simulation playing.'
-  timer = setInterval(step, 240)
+  if (timer) {
+    pause();
+    status.textContent = `Paused at generation ${generation}.`;
+  } else {
+    timer = setInterval(advance, 150);
+    play.textContent = 'Pause';
+    status.textContent = 'Playing.';
+  }
+};
+
+byId('step').onclick = () => {
+  pause();
+  advance();
+  status.textContent = `Generation ${generation}, ${cells.size} live.`;
+};
+
+function restart(clear) {
+  pause();
+  stroke = null;
+  generation = 0;
+  cells = clear ? new Set() : seed(width, height);
+  status.textContent = clear ? 'Field cleared.' : 'R-pentomino restored.';
+  draw();
 }
-document.querySelector('#step').onclick = () => {
-  pause()
-  step()
-  status.textContent = `Generation ${generation}.`
+
+byId('clear').onclick = () => restart(true);
+byId('reset').onclick = () => restart(false);
+
+byId('edit').onclick = () => {
+  editor.hidden = !editor.hidden;
+  byId('edit').setAttribute('aria-expanded', String(!editor.hidden));
+  if (!editor.hidden) x.focus();
+};
+
+editor.addEventListener('invalid', () => {
+  status.textContent = 'Enter whole numbers within the field.';
+}, true);
+
+function change(index, action) {
+  pause();
+  cells = edit(cells, index, action);
+  const position = `X ${index % width + 1}, Y ${Math.floor(index / width) + 1}`;
+  status.textContent = `${position} is ${cells.has(index) ? 'alive' : 'dead'}.`;
+  draw();
 }
-document.querySelector('#reset').onclick = () => reset(true)
-document.addEventListener('visibilitychange', () => pause())
-reset(false)
+
+editor.onsubmit = event => {
+  event.preventDefault();
+  change((y.valueAsNumber - 1) * width + x.valueAsNumber - 1, event.submitter.value);
+};
+
+function point(event) {
+  const rect = board.getBoundingClientRect();
+  return {
+    col: Math.floor((event.clientX - rect.left) * width / rect.width),
+    row: Math.floor((event.clientY - rect.top) * height / rect.height)
+  };
+}
+
+board.onpointerdown = event => {
+  if (stroke || event.button !== 0 || !event.isPrimary) return;
+  board.setPointerCapture(event.pointerId);
+  if (timer) status.textContent = 'Paused for editing.';
+  pause();
+  stroke = { ...point(event), id: event.pointerId, dragged: false };
+};
+
+function paint(event) {
+  if (stroke?.id !== event.pointerId) return;
+  const { col, row } = point(event);
+  if (col < 0 || col >= width || row < 0 || row >= height) return;
+  const dx = col - stroke.col;
+  const dy = row - stroke.row;
+  const distance = Math.max(Math.abs(dx), Math.abs(dy));
+  if (!distance) return;
+  // Fill gaps between pointer samples, including the original press.
+  for (let i = 0; i <= distance; i++) {
+    const cx = stroke.col + Math.round(dx * i / distance);
+    const cy = stroke.row + Math.round(dy * i / distance);
+    cells.add(cy * width + cx);
+  }
+  stroke = { col, row, id: event.pointerId, dragged: true };
+  draw();
+}
+
+board.onpointermove = paint;
+board.onpointerup = event => {
+  if (stroke?.id !== event.pointerId) return;
+  paint(event);
+  if (stroke.dragged) status.textContent = `Painted. ${cells.size} live.`;
+  else change(stroke.row * width + stroke.col, 'toggle');
+  stroke = null;
+};
+board.onlostpointercapture = board.onpointercancel = event => {
+  if (stroke?.id === event.pointerId) stroke = null;
+};
+
+resize();
+window.addEventListener('resize', resize);

@@ -1,11 +1,13 @@
-# Julian’s portfolio
+# Conway’s Game of Life
 
-GitHub Pages serves this repository from the root of `gh-pages`. The home page,
-`projects/` and `features/` (the Game of Life rules) each have an independent
-`index.html`. Missing paths use `404.html`. All pages share `style.css`. The home
-page runs the Game of Life in `life.js`. `assets/` holds Julian’s GitHub avatar,
-which is also the favicon, and the original Game of Life screenshot.
+The full-screen field starts paused with an R-pentomino between the hands.
+Tap or click to toggle a cell, or drag to paint live cells. Choose X/Y to
+add or remove a cell by keyboard. Coordinates start at 1 in the top left.
+Editing pauses playback. Step advances one generation. Clear empties the
+field and Reset restores the seed. Edges never wrap. Resizing keeps the
+pattern centered and crops cells that fall outside the new field.
 
-Run `python3 -m http.server 8000` from the repository root and open
-http://localhost:8000/. Visit /404.html directly to preview the custom error page.
-No build or package installation is required.
+Serve the root with `python3 -m http.server 8000` and open
+http://localhost:8000/. Preview the error page at /404.html.
+No build or package installation is required. Run `node --test` to check
+the shared model in `model.mjs`.
